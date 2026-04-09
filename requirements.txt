@@ -1,0 +1,8 @@
+streamlit
+statsmodels
+pandas
+numpy
+plotly
+mysql-connector-python
+scikit-learn
+python-dotenv
