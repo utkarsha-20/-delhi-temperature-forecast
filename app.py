@@ -136,7 +136,7 @@ def load_and_train():
     df['date'] = pd.to_datetime(df['date'])
     df.set_index('date', inplace=True)
     temp = df['meantemp']
-    temp_monthly = temp.resample('M').mean()
+    temp_monthly = temp.resample('ME').mean()
 
     train = temp_monthly[:-12]
     test = temp_monthly[-12:]
