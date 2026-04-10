@@ -160,11 +160,21 @@ st.subheader('Delhi Temperature Forecast')
 st.caption('SARIMA(1,0,0)(1,1,0,12) on monthly data from 2020 to 2024')
 
 # ---- Controls ----
-col_select, col_btn, col_space = st.columns([1, 1, 4])
+is_cloud = os.getenv("STREAMLIT_CLOUD") or not os.getenv("DB_PASSWORD")
+
+if is_cloud:
+    col_select, col_space = st.columns([1, 5])
+else:
+    col_select, col_btn, col_space = st.columns([1, 1, 4])
+
 with col_select:
     months = st.selectbox('Forecast period', options=[1, 3, 6, 9, 12, 18, 24], index=2, label_visibility="collapsed")
-with col_btn:
-    save_clicked = st.button('Save to database')
+
+if not is_cloud:
+    with col_btn:
+        save_clicked = st.button('Save to database')
+else:
+    save_clicked = False
 
 forecast = result.forecast(steps=months)
 
